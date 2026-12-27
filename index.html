@@ -432,8 +432,10 @@ h1, h2, h3, .name, .tagline, .bubble, .hot-sub, .banner-copy strong, .banner-cop
   box-shadow: 0 3px 0 var(--butter-edge), 0 5px 10px rgba(163, 102, 62, .10);
   transition: transform .28s cubic-bezier(.34, 1.56, .64, 1), box-shadow .2s ease, border-color .2s ease;
 }
-.ch:hover { transform: translateY(-2px) rotate(-1.2deg); box-shadow: 0 5px 0 var(--butter-edge), 0 8px 12px rgba(163, 102, 62, .12); }
-.ch:active { transform: translateY(3px) scale(.97); box-shadow: 0 0 0 var(--butter-edge); transition-duration: .07s; }
+@media (hover: hover) and (pointer: fine) {
+  .ch:hover { transform: translateY(-2px) scale(1.02) rotate(-1.2deg); box-shadow: 0 5px 0 var(--butter-edge), 0 8px 12px rgba(163, 102, 62, .12); }
+}
+.ch:active { transform: scale(.95); box-shadow: 0 0 0 var(--butter-edge); transition-duration: .07s; }
 .ch:focus-visible { outline: 3px solid var(--sky); outline-offset: 3px; }
 .ch .ic {
   width: 26px;
@@ -613,8 +615,10 @@ h1, h2, h3, .name, .tagline, .bubble, .hot-sub, .banner-copy strong, .banner-cop
   box-shadow: 0 4px 0 var(--butter-edge), 0 6px 10px rgba(163, 102, 62, .10);
   transition: transform .28s cubic-bezier(.34, 1.56, .64, 1), box-shadow .2s ease, background .18s ease, color .18s ease, border-color .18s ease;
 }
-.tab:hover { transform: translateY(-1px); box-shadow: 0 5px 0 var(--butter-edge), 0 8px 12px rgba(163, 102, 62, .12); }
-.tab:active { transform: translateY(4px) scale(.97); box-shadow: 0 0 0 var(--butter-edge); transition-duration: .07s; }
+@media (hover: hover) and (pointer: fine) {
+  .tab:hover { transform: translateY(-1px) scale(1.02); box-shadow: 0 5px 0 var(--butter-edge), 0 8px 12px rgba(163, 102, 62, .12); }
+}
+.tab:active { transform: scale(.95); box-shadow: 0 0 0 var(--butter-edge); transition-duration: .07s; }
 .tab:focus-visible { outline: 3px solid var(--sky); outline-offset: 3px; }
 .tab[aria-selected="true"] {
   background: linear-gradient(180deg, #FFB9A2, #FF9B7C);
@@ -622,7 +626,9 @@ h1, h2, h3, .name, .tagline, .bubble, .hot-sub, .banner-copy strong, .banner-cop
   border-color: #F28D6F;
   box-shadow: 0 4px 0 #DE7355, 0 6px 12px rgba(222, 115, 85, .28);
 }
-.tab[aria-selected="true"]:hover { box-shadow: 0 5px 0 #DE7355, 0 8px 14px rgba(222, 115, 85, .30); }
+@media (hover: hover) and (pointer: fine) {
+  .tab[aria-selected="true"]:hover { box-shadow: 0 5px 0 #DE7355, 0 8px 14px rgba(222, 115, 85, .30); }
+}
 .tab[aria-selected="true"]:active { box-shadow: 0 0 0 #DE7355; }
 @media (prefers-color-scheme: dark) {
   .tab { background: linear-gradient(180deg, #3B2A23, #34251F); }
@@ -632,7 +638,6 @@ h1, h2, h3, .name, .tagline, .bubble, .hot-sub, .banner-copy strong, .banner-cop
     border-color: #FFA88F;
     box-shadow: 0 4px 0 #9A4B33, 0 6px 12px rgba(0, 0, 0, .35);
   }
-  .tab[aria-selected="true"]:hover { box-shadow: 0 5px 0 #9A4B33, 0 8px 14px rgba(0, 0, 0, .38); }
   .tab[aria-selected="true"]:active { box-shadow: 0 0 0 #9A4B33; }
 }
 .tab .cnt {
@@ -697,8 +702,10 @@ h1, h2, h3, .name, .tagline, .bubble, .hot-sub, .banner-copy strong, .banner-cop
   pointer-events: none;
 }
 .banner-copy, .banner-go { position: relative; z-index: 1; }
-.banner:hover { transform: translateY(-3px) rotate(-.4deg); box-shadow: 0 9px 0 var(--bn-edge, var(--peach-edge)), 0 14px 22px rgba(163, 102, 62, .16); }
-.banner:active { transform: translateY(4px) scale(.992); box-shadow: 0 1px 0 var(--bn-edge, var(--peach-edge)); transition-duration: .08s; }
+@media (hover: hover) and (pointer: fine) {
+  .banner:hover { transform: translateY(-2px) scale(1.012) rotate(-.3deg); box-shadow: 0 9px 0 var(--bn-edge, var(--peach-edge)), 0 14px 22px rgba(163, 102, 62, .16); }
+}
+.banner:active { transform: scale(.988); box-shadow: 0 1px 0 var(--bn-edge, var(--peach-edge)); transition-duration: .08s; }
 .banner:focus-visible { outline: 3px solid var(--sky); outline-offset: 3px; }
 .banner-copy { display: flex; flex-direction: column; gap: 3px; min-width: 0; flex: 1 1 240px; }
 .banner-copy strong {
@@ -728,7 +735,7 @@ h1, h2, h3, .name, .tagline, .bubble, .hot-sub, .banner-copy strong, .banner-cop
   transition: transform .28s cubic-bezier(.34, 1.56, .64, 1), box-shadow .2s ease;
 }
 .banner-go svg { width: 15px; height: 15px; }
-.banner:active .banner-go { transform: translateY(3px); box-shadow: 0 0 0 rgba(122, 70, 30, .16); transition-duration: .07s; }
+.banner:active .banner-go { transform: scale(.95); box-shadow: 0 0 0 rgba(122, 70, 30, .16); transition-duration: .07s; }
 @media (prefers-color-scheme: dark) {
   .banner-go { background: rgba(255, 255, 255, .10); box-shadow: 0 3px 0 rgba(0, 0, 0, .3); }
   .banner::after { background: radial-gradient(circle, rgba(255, 255, 255, .10) 2.2px, transparent 2.8px) 0 0 / 18px 18px, rgba(255, 255, 255, .045); }
@@ -914,8 +921,10 @@ h1, h2, h3, .name, .tagline, .bubble, .hot-sub, .banner-copy strong, .banner-cop
   box-shadow: 0 3px 0 var(--butter-edge), 0 5px 8px rgba(163, 102, 62, .08);
   transition: transform .28s cubic-bezier(.34, 1.56, .64, 1), box-shadow .2s ease, background .15s ease, color .15s ease, border-color .15s ease;
 }
-.chip:hover { transform: translateY(-1px); box-shadow: 0 4px 0 var(--butter-edge), 0 6px 10px rgba(163, 102, 62, .10); }
-.chip:active { transform: translateY(3px) scale(.96); box-shadow: 0 0 0 var(--butter-edge); transition-duration: .07s; }
+@media (hover: hover) and (pointer: fine) {
+  .chip:hover { transform: translateY(-1px) scale(1.02); box-shadow: 0 4px 0 var(--butter-edge), 0 6px 10px rgba(163, 102, 62, .10); }
+}
+.chip:active { transform: scale(.95); box-shadow: 0 0 0 var(--butter-edge); transition-duration: .07s; }
 .chip:focus-visible { outline: 3px solid var(--sky); outline-offset: 3px; }
 .chip.active {
   background: linear-gradient(180deg, #FFB9A2, #FF9B7C);
@@ -983,6 +992,8 @@ h1, h2, h3, .name, .tagline, .bubble, .hot-sub, .banner-copy strong, .banner-cop
 }
 
 .card-link {
+  position: relative;
+  z-index: 1;
   display: flex;
   flex-direction: column;
   width: 100%;
@@ -997,13 +1008,22 @@ h1, h2, h3, .name, .tagline, .bubble, .hot-sub, .banner-copy strong, .banner-cop
   transition: transform .32s cubic-bezier(.34, 1.56, .64, 1), box-shadow .22s ease, border-color .22s ease;
   will-change: transform;
 }
-.card-link:hover {
-  transform: translateY(-5px) rotate(-.7deg);
-  box-shadow: 0 11px 0 var(--card-edge), 0 18px 26px rgba(163, 102, 62, .16);
+/* 호버 들뜸은 마우스처럼 진짜 호버가 되는 기기에서만. (터치에서 탭 직전에 카드가 움직여 누른 곳을 벗어나는 일 방지) */
+@media (hover: hover) and (pointer: fine) {
+  .card-link:hover {
+    transform: translateY(-3px) scale(1.02) rotate(-.6deg);
+    box-shadow: 0 10px 0 var(--card-edge), 0 18px 26px rgba(163, 102, 62, .16);
+    z-index: 2;
+  }
 }
+/* 누를 때: 카드의 링크 영역(히트박스) 자체는 절대 움직이지 않고, 그림자만 접히고 속 내용이 쏙 들어간다 */
 .card-link:active {
-  transform: translateY(5px) scale(.972) rotate(0deg);
-  box-shadow: 0 1px 0 var(--card-edge), 0 3px 6px rgba(163, 102, 62, .12);
+  box-shadow: 0 2px 0 var(--card-edge), 0 4px 8px rgba(163, 102, 62, .12);
+  transition-duration: .08s;
+}
+.card-link:active .thumb,
+.card-link:active .card-body {
+  transform: translateY(3px);
   transition-duration: .08s;
 }
 .card-link:focus-visible { outline: 3px solid var(--sky); outline-offset: 3px; }
@@ -1015,6 +1035,7 @@ h1, h2, h3, .name, .tagline, .bubble, .hot-sub, .banner-copy strong, .banner-cop
   border-radius: 20px;
   overflow: hidden;
   box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .7);
+  transition: transform .28s cubic-bezier(.34, 1.56, .64, 1);
 }
 .card.ozip .thumb { box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .55); }
 .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
@@ -1023,6 +1044,7 @@ h1, h2, h3, .name, .tagline, .bubble, .hot-sub, .banner-copy strong, .banner-cop
   position: absolute;
   left: 9px;
   top: 9px;
+  pointer-events: none;
   padding: 5px 9px 6px;
   border-radius: 999px;
   background: var(--surface);
@@ -1041,6 +1063,7 @@ h1, h2, h3, .name, .tagline, .bubble, .hot-sub, .banner-copy strong, .banner-cop
   position: absolute;
   left: 10px;
   bottom: 10px;
+  pointer-events: none;
   padding: 5px 10px 6px;
   border-radius: 999px;
   border: 2.5px solid #FFFFFF;
@@ -1065,7 +1088,9 @@ h1, h2, h3, .name, .tagline, .bubble, .hot-sub, .banner-copy strong, .banner-cop
   color: #102F52;
   box-shadow: 0 3px 0 #5C9EDB, 0 5px 8px rgba(163, 102, 62, .22);
 }
-.card:hover .flag { transform: rotate(3deg) scale(1.06); }
+@media (hover: hover) and (pointer: fine) {
+  .card:hover .flag { transform: rotate(3deg) scale(1.06); }
+}
 @media (prefers-color-scheme: dark) {
   .flag { border-color: #2C211D; box-shadow: 0 3px 0 #8E462F; }
   .flag-new { box-shadow: 0 3px 0 #2C7A69; }
@@ -1079,6 +1104,7 @@ h1, h2, h3, .name, .tagline, .bubble, .hot-sub, .banner-copy strong, .banner-cop
   flex: 1;
   padding: 12px 7px 11px;
   min-width: 0;
+  transition: transform .28s cubic-bezier(.34, 1.56, .64, 1);
 }
 .meta { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
 .shop {
@@ -1113,6 +1139,7 @@ h1, h2, h3, .name, .tagline, .bubble, .hot-sub, .banner-copy strong, .banner-cop
 
 /* 카드 안 '쿠팡에서 보기 / 오늘의집에서 보기' — 통통 젤리 버튼 */
 .go {
+  pointer-events: none;
   margin-top: auto;
   display: inline-flex;
   align-items: center;
@@ -1135,9 +1162,18 @@ h1, h2, h3, .name, .tagline, .bubble, .hot-sub, .banner-copy strong, .banner-cop
 }
 .card.ozip .go { background: var(--sky-soft); color: var(--sky-deep); border-color: var(--sky-line); box-shadow: 0 3px 0 var(--sky-edge); }
 .go svg { width: 15px; height: 15px; flex-shrink: 0; }
-.card:hover .go { transform: translateY(-1px); }
-.card-link:active .go { transform: translateY(3px); box-shadow: 0 0 0 var(--peach-edge); transition-duration: .07s; }
+@media (hover: hover) and (pointer: fine) {
+  .card:hover .go { transform: translateY(-1px); }
+}
+.card-link:active .go { transform: translateY(2px); box-shadow: 0 0 0 var(--peach-edge); transition-duration: .07s; }
 .card.ozip .card-link:active .go { box-shadow: 0 0 0 var(--sky-edge); }
+
+/* 장식용 가상요소는 어떤 경우에도 클릭·터치를 가로채지 않는다 */
+.card::before, .card::after,
+.card-link::before, .card-link::after,
+.thumb::before, .thumb::after {
+  pointer-events: none;
+}
 
 /* 하트 찜 버튼 — 젤리 동그라미 */
 .fav {
@@ -1160,8 +1196,10 @@ h1, h2, h3, .name, .tagline, .bubble, .hot-sub, .banner-copy strong, .banner-cop
   transition: transform .28s cubic-bezier(.34, 1.56, .64, 1), box-shadow .2s ease, color .15s ease, background .15s ease, border-color .15s ease;
 }
 .fav svg { width: 21px; height: 21px; }
-.fav:hover { transform: translateY(-2px) rotate(8deg) scale(1.05); }
-.fav:active { transform: translateY(3px) scale(.9); box-shadow: 0 0 0 var(--peach-edge); transition-duration: .07s; }
+@media (hover: hover) and (pointer: fine) {
+  .fav:hover { transform: translateY(-2px) rotate(8deg) scale(1.05); }
+}
+.fav:active { transform: scale(.88); box-shadow: 0 0 0 var(--peach-edge); transition-duration: .07s; }
 .fav:focus-visible { outline: 3px solid var(--sky); outline-offset: 3px; }
 .fav[aria-pressed="true"] {
   background: linear-gradient(180deg, #FFA991, #FF8B6F);
@@ -1206,7 +1244,7 @@ h1, h2, h3, .name, .tagline, .bubble, .hot-sub, .banner-copy strong, .banner-cop
   cursor: pointer;
   transition: transform .28s cubic-bezier(.34, 1.56, .64, 1), box-shadow .2s ease;
 }
-.empty button:active { transform: translateY(3px); box-shadow: 0 0 0 var(--peach-edge); transition-duration: .07s; }
+.empty button:active { transform: scale(.95); box-shadow: 0 0 0 var(--peach-edge); transition-duration: .07s; }
 
 /* ---------- "Coming soon" panels ---------- */
 .soon { display: flex; flex-direction: column; gap: 18px; margin-top: 18px; }
@@ -1292,8 +1330,10 @@ h1, h2, h3, .name, .tagline, .bubble, .hot-sub, .banner-copy strong, .banner-cop
   box-shadow: 0 5px 0 var(--btn-mint-edge), 0 8px 14px rgba(163, 102, 62, .16);
   transition: transform .28s cubic-bezier(.34, 1.56, .64, 1), box-shadow .2s ease;
 }
-.prompt-btn:hover { transform: translateY(-2px); }
-.prompt-btn:active { transform: translateY(4px); box-shadow: 0 0 0 var(--btn-mint-edge); transition-duration: .07s; }
+@media (hover: hover) and (pointer: fine) {
+  .prompt-btn:hover { transform: translateY(-2px) scale(1.02); }
+}
+.prompt-btn:active { transform: scale(.95); box-shadow: 0 0 0 var(--btn-mint-edge); transition-duration: .07s; }
 .prompt-btn:focus-visible { outline: 3px solid var(--sky); outline-offset: 3px; }
 .prompt-btn svg { width: 18px; height: 18px; }
 .prompt-sky { background: var(--btn-sky-bg); color: var(--btn-sky-ink); box-shadow: 0 5px 0 var(--btn-sky-edge), 0 8px 14px rgba(163, 102, 62, .16); }
@@ -1316,6 +1356,7 @@ h1, h2, h3, .name, .tagline, .bubble, .hot-sub, .banner-copy strong, .banner-cop
 
 /* ---------- Footer ---------- */
 .foot-wave {
+  pointer-events: none;
   height: 22px;
   margin-top: 8px;
   background-image: radial-gradient(circle, var(--peach-line) 3.2px, transparent 3.8px);
@@ -1480,10 +1521,10 @@ h1, h2, h3, .name, .tagline, .bubble, .hot-sub, .banner-copy strong, .banner-cop
         </div>
       </div>
       <nav class="channels" aria-label="긍정마켓 채널 바로가기">
-        <a class="ch" href="https://www.youtube.com/@positivemarket7" target="_blank" rel="noopener"><svg class="ic ic-yt" aria-hidden="true"><use href="#sd-play"></use></svg>유튜브</a>
-        <a class="ch" href="https://kimpositive7.tistory.com/" target="_blank" rel="noopener"><svg class="ic ic-blog" aria-hidden="true"><use href="#sd-pen"></use></svg>블로그</a>
-        <a class="ch" href="https://www.instagram.com/megasale1004/" target="_blank" rel="noopener"><svg class="ic ic-ig" aria-hidden="true"><use href="#sd-camera"></use></svg>인스타</a>
-        <a class="ch" href="https://link.inpock.co.kr/kimpositive" target="_blank" rel="noopener"><svg class="ic ic-inp" aria-hidden="true"><use href="#sd-bag"></use></svg>인포크 전체</a>
+        <a class="ch" href="https://www.youtube.com/@positivemarket7" rel="noopener"><svg class="ic ic-yt" aria-hidden="true"><use href="#sd-play"></use></svg>유튜브</a>
+        <a class="ch" href="https://kimpositive7.tistory.com/" rel="noopener"><svg class="ic ic-blog" aria-hidden="true"><use href="#sd-pen"></use></svg>블로그</a>
+        <a class="ch" href="https://www.instagram.com/megasale1004/" rel="noopener"><svg class="ic ic-ig" aria-hidden="true"><use href="#sd-camera"></use></svg>인스타</a>
+        <a class="ch" href="https://link.inpock.co.kr/kimpositive" rel="noopener"><svg class="ic ic-inp" aria-hidden="true"><use href="#sd-bag"></use></svg>인포크 전체</a>
       </nav>
     </div>
 
@@ -1519,7 +1560,7 @@ h1, h2, h3, .name, .tagline, .bubble, .hot-sub, .banner-copy strong, .banner-cop
 
 <main class="wrap main">
   <div id="listPanel" role="tabpanel" aria-labelledby="tab-all">
-    <a class="banner banner-inpock" href="https://link.inpock.co.kr/kimpositive" target="_blank" rel="noopener">
+    <a class="banner banner-inpock" href="https://link.inpock.co.kr/kimpositive" rel="noopener">
       <span class="banner-copy">
         <strong>오늘의 베스트 특가 바로가기 → 인포크 전체보기</strong>
         <span>번호(#166)만 기억해도 인포크 모음에서 바로 찾아갈 수 있어요.</span>
@@ -1588,14 +1629,14 @@ h1, h2, h3, .name, .tagline, .bubble, .hot-sub, .banner-copy strong, .banner-cop
   </div>
 
   <section class="channel-banners" aria-label="긍정마켓 채널 배너">
-    <a class="banner banner-yt" href="https://www.youtube.com/@positivemarket7" target="_blank" rel="noopener">
+    <a class="banner banner-yt" href="https://www.youtube.com/@positivemarket7" rel="noopener">
       <span class="banner-copy">
         <strong>매일 올라오는 숏폼 꿀템 구경하기</strong>
         <span>유튜브 긍정마켓 · 새 영상이 가장 먼저 올라와요.</span>
       </span>
       <span class="banner-go">유튜브에서 보기 <svg aria-hidden="true"><use href="#sd-arrow"></use></svg></span>
     </a>
-    <a class="banner banner-insta" href="https://www.instagram.com/megasale1004/" target="_blank" rel="noopener">
+    <a class="banner banner-insta" href="https://www.instagram.com/megasale1004/" rel="noopener">
       <span class="banner-copy">
         <strong>인스타에서도 꿀템을 만나요</strong>
         <span>인스타그램 · 짧은 릴스로 한눈에 보기.</span>
@@ -1968,6 +2009,43 @@ h1, h2, h3, .name, .tagline, .bubble, .hot-sub, .banner-copy strong, .banner-cop
 
   qInput.value = "";
   render();
+})();
+</script>
+<script>
+/* 특가라운지(독립 사이트) 전용: 상품·배너 링크가 어느 환경에서도 바로 연결되게 돕는다.
+   - Threads/인스타/카카오톡 등 인앱 브라우저: 같은 탭에서 바로 이동 (target=_blank 팝업 차단 회피)
+   - 일반 브라우저: 새 탭으로 열기, 팝업이 막히면 같은 탭으로 대체 이동
+   - 카드 가장자리를 눌러 링크 바깥(.card)에 닿았을 때도 상품 링크로 연결 */
+(function () {
+  "use strict";
+  var ua = navigator.userAgent || "";
+  var inApp = /Instagram|Barcelona|Threads|FBAN|FBAV|FB_IAB|Line\/|KAKAOTALK|NAVER\(inapp|DaumApps|; wv\)|WebView/i.test(ua);
+
+  function go(href) {
+    if (inApp) { window.location.href = href; return; }
+    var w = null;
+    try { w = window.open(href, "_blank"); } catch (e) { w = null; }
+    if (w) { try { w.opener = null; } catch (e) {} }
+    else { window.location.href = href; }
+  }
+
+  document.addEventListener("click", function (e) {
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    var t = e.target;
+    if (!t || !t.closest) return;
+    if (t.closest("button, input, textarea, select, label")) return;
+    var a = t.closest("a[href]");
+    if (!a) {
+      var card = t.closest(".card");
+      if (!card) return;
+      a = card.querySelector("a.card-link");
+      if (!a) return;
+    }
+    var raw = a.getAttribute("href") || "";
+    if (!/^https?:\/\//i.test(raw)) return;
+    e.preventDefault();
+    go(a.href);
+  }, false);
 })();
 </script>
 </body>
