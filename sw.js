@@ -6,7 +6,9 @@
  *  - 같은 출처(GitHub Pages) GET 요청만 다룬다. 외부 폰트·이미지·제휴 링크는 그대로 통과.
  */
 const CACHE_NAME = "positive-market-v1";
-const CORE_ASSETS = ["/", "/manifest.webmanifest", "/icon-192.png", "/icon-512.png"];
+// 설치 단계에는 가벼운 자산만 미리 받는다. (index.html은 3.6MB라 설치를 막지 않고,
+// 첫 방문 후 백그라운드 및 다음 페이지 이동 때 network-first 흐름에서 캐시된다.)
+const CORE_ASSETS = ["/manifest.webmanifest", "/icon-192.png", "/icon-512.png"];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
@@ -35,6 +37,14 @@ self.addEventListener("activate", (event) => {
         )
       )
       .then(() => self.clients.claim())
+      .then(() => {
+        // 첫 방문 직후 백그라운드로 첫 페이지를 캐시에 데워 둔다 (실패해도 무해).
+        fetch("/")
+          .then((res) => {
+            if (res && res.ok) return caches.open(CACHE_NAME).then((c) => c.put("/", res));
+          })
+          .catch(() => {});
+      })
   );
 });
 

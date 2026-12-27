@@ -876,10 +876,9 @@ a:focus-visible, button:focus-visible, input:focus-visible {
 <script>
 /* PWA: 홈 화면 앱(standalone) 설치 + 오프라인 폴백을 위한 서비스워커 등록 (network-first) */
 if ("serviceWorker" in navigator) {
-  window.addEventListener("load", function () {
-    navigator.serviceWorker.register("/sw.js").catch(function (err) {
-      console.warn("서비스워커 등록 실패", err);
-    });
+  /* load 이벤트는 느린 외부 이미지·폰트 때문에 늦어질 수 있어 바로 등록한다. */
+  navigator.serviceWorker.register("/sw.js").catch(function (err) {
+    console.warn("서비스워커 등록 실패", err);
   });
 }
 </script>
