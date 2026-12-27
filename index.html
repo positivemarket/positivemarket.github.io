@@ -1671,7 +1671,7 @@ h1, h2, h3, .name, .tagline, .bubble, .hot-sub, .banner-copy strong, .banner-cop
     coupang: { label: "쿠팡", cta: "쿠팡에서 보기", cls: "coupang" },
     ozip: { label: "오늘의집", cta: "오늘의집에서 보기", cls: "ozip" }
   };
-  var CAT_ORDER = ["주방·살림", "청소·욕실", "겨울·난방", "정리·생활", "건강·케어", "반려동물"];
+  var CAT_ORDER = ["🍜 맛도리", "주방·살림", "청소·욕실", "겨울·난방", "정리·생활", "건강·케어", "반려동물"];
   var HOT_NUMS = [166, 167, 168, 169, 170, 171, 172, 173, 174, 175, 176, 177, 178];
   var HOT_PICK = [166, 167, 168, 169, 170];
   var PLATFORMS = ["all", "coupang", "oliveyoung", "ozip"];
@@ -1876,7 +1876,7 @@ h1, h2, h3, .name, .tagline, .bubble, .hot-sub, .banner-copy strong, .banner-cop
 
     var cats = CAT_ORDER.map(function (c) {
       return { c: c, n: base.filter(function (p) { return p.cat === c; }).length };
-    }).filter(function (x) { return x.n > 0; });
+    }).filter(function (x) { return x.n > 0 || x.c === "🍜 맛도리"; });
     var favCount = base.filter(function (p) { return isFav(p.n); }).length;
     var chips = [{ c: "전체", n: base.length }].concat(cats, [{ c: "찜한 상품", n: favCount, fav: true }]);
     if (!chips.some(function (x) { return x.c === state.cat; })) state.cat = "전체";
