@@ -667,6 +667,7 @@ h1, h2, h3, .name, .tagline, .bubble, .hot-sub, .banner-copy strong, .banner-cop
 .dot-olive { background: #5FD0B6; }
 .dot-ozip { background: #6FB3EE; }
 .dot-matdori { background: #F0A63C; }
+.dot-ably { background: #F472B6; }
 
 /* ---------- Main ---------- */
 .main { padding-top: 20px; }
@@ -1556,6 +1557,7 @@ h1, h2, h3, .name, .tagline, .bubble, .hot-sub, .banner-copy strong, .banner-cop
       <button class="tab" type="button" role="tab" id="tab-coupang" data-platform="coupang" aria-selected="false" aria-controls="listPanel" tabindex="-1"><span class="dot dot-coupang" aria-hidden="true"></span>쿠팡 <span class="cnt" id="tabCountCoupang">179</span></button>
       <button class="tab" type="button" role="tab" id="tab-oliveyoung" data-platform="oliveyoung" aria-selected="false" aria-controls="olivePanel" tabindex="-1"><span class="dot dot-olive" aria-hidden="true"></span>올리브영 <span class="cnt cnt-soon">준비 중</span></button>
       <button class="tab" type="button" role="tab" id="tab-ozip" data-platform="ozip" aria-selected="false" aria-controls="listPanel" tabindex="-1"><span class="dot dot-ozip" aria-hidden="true"></span>오늘의집 <span class="cnt" id="tabCountOzip">14</span></button>
+      <button class="tab" type="button" role="tab" id="tab-ably" data-platform="ably" aria-selected="false" aria-controls="ablyPanel" tabindex="-1"><span class="dot dot-ably" aria-hidden="true"></span>👕 에이블리 <span class="cnt cnt-soon">준비 중</span></button>
     </nav>
   </div>
 </div>
@@ -1630,6 +1632,27 @@ h1, h2, h3, .name, .tagline, .bubble, .hot-sub, .banner-copy strong, .banner-cop
     </section>
   </div>
 
+
+  <div id="ablyPanel" role="tabpanel" aria-labelledby="tab-ably" hidden>
+    <section class="soon" aria-labelledby="ablySoonTitle">
+      <div class="soon-hero">
+        <span class="sticker sticker-mint">옷·패션 크리에이터 코너 준비 완료</span>
+        <h2 id="ablySoonTitle">에이블리 옷·패션 특가도 곧 이 자리에 모여요</h2>
+        <p>에이블리 크리에이터 제휴 링크가 도착하면, 실제 확인된 상품과 가격만 담아 바로 연결할게요.</p>
+      </div>
+      <div class="preview">
+        <h3>이런 옷·패션 카테고리를 준비하고 있어요</h3>
+        <ul class="pv-grid">
+          <li class="pv"><svg aria-hidden="true"><use href="#sd-spark"></use></svg><strong>아우터·니트</strong><span>데일리·겨울템</span><em>준비 중</em></li>
+          <li class="pv"><svg aria-hidden="true"><use href="#sd-heart"></use></svg><strong>원피스·셋업</strong><span>코디 추천</span><em>준비 중</em></li>
+          <li class="pv"><svg aria-hidden="true"><use href="#sd-leaf"></use></svg><strong>가방·잡화</strong><span>포인트 템</span><em>준비 중</em></li>
+          <li class="pv"><svg aria-hidden="true"><use href="#sd-drop"></use></svg><strong>가성비 기본템</strong><span>이너·팬츠</span><em>준비 중</em></li>
+        </ul>
+        <p class="pv-note">위 카테고리는 준비 중인 예시이며, 실제 상품은 에이블리 크리에이터 링크가 도착한 뒤에만 올라와요.</p>
+      </div>
+    </section>
+  </div>
+
   <section class="channel-banners" aria-label="긍정마켓 채널 배너">
     <a class="banner banner-yt" href="https://www.youtube.com/@positivemarket7" rel="noopener">
       <span class="banner-copy">
@@ -1676,7 +1699,7 @@ h1, h2, h3, .name, .tagline, .bubble, .hot-sub, .banner-copy strong, .banner-cop
   var CAT_ORDER = ["🍜 맛도리", "주방·살림", "청소·욕실", "겨울·난방", "정리·생활", "건강·케어", "반려동물"];
   var HOT_NUMS = [193, 192, 191, 190, 189, 188, 187, 186, 185, 184, 179, 180, 181, 182, 183, 166, 167, 168, 169, 170, 171, 172, 173, 174, 175, 176, 177, 178];
   var HOT_PICK = [166, 167, 168, 169, 170];
-  var PLATFORMS = ["all", "coupang", "oliveyoung", "ozip", "matdori"];
+  var PLATFORMS = ["all", "coupang", "oliveyoung", "ozip", "matdori", "ably"];
 
   var mem = {}; // fallback if storage is blocked (e.g. a private browser window)
   function sget(store, k) {
@@ -1703,6 +1726,7 @@ h1, h2, h3, .name, .tagline, .bubble, .hot-sub, .banner-copy strong, .banner-cop
   var hotSticker = $("#hotSticker");
   var listPanel = $("#listPanel");
   var olivePanel = $("#olivePanel");
+  var ablyPanel = $("#ablyPanel");
   var ozipSoon = $("#ozipSoon");
   var chipsEl = $("#chips");
   var gridEl = $("#grid");
@@ -1854,10 +1878,12 @@ h1, h2, h3, .name, .tagline, .bubble, .hot-sub, .banner-copy strong, .banner-cop
       t.tabIndex = on ? 0 : -1;
     });
     var isOlive = state.platform === "oliveyoung";
-    listPanel.hidden = isOlive;
+    var isAbly = state.platform === "ably";
+    listPanel.hidden = isOlive || isAbly;
     olivePanel.hidden = !isOlive;
+    ablyPanel.hidden = !isAbly;
     listPanel.setAttribute("aria-labelledby", "tab-" + state.platform);
-    if (isOlive) return;
+    if (isOlive || isAbly) return;
 
     var base = PRODUCTS.filter(function (p) {
       if (state.platform === "coupang") return p.shop === "coupang";
@@ -1963,7 +1989,7 @@ h1, h2, h3, .name, .tagline, .bubble, .hot-sub, .banner-copy strong, .banner-cop
     sset(sessionStorage, "sd_platform", platform);
     render();
     var bar = document.querySelector(".tabbar");
-    var panel = platform === "oliveyoung" ? olivePanel : listPanel;
+    var panel = platform === "oliveyoung" ? olivePanel : (platform === "ably" ? ablyPanel : listPanel);
     var active = tabs.filter(function (t) { return t.dataset.platform === platform; })[0];
     if (active && active.scrollIntoView) {
       active.scrollIntoView({ inline: "center", block: "nearest", behavior: "smooth" });
