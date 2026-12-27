@@ -2021,30 +2021,31 @@ h1, h2, h3, .name, .tagline, .bubble, .hot-sub, .banner-copy strong, .banner-cop
   var ua = navigator.userAgent || "";
   var inApp = /Instagram|Barcelona|Threads|FBAN|FBAV|FB_IAB|Line\/|KAKAOTALK|NAVER\(inapp|DaumApps|; wv\)|WebView/i.test(ua);
 
-  function go(href) {
-    if (inApp) { window.location.href = href; return; }
-    var w = null;
-    try { w = window.open(href, "_blank"); } catch (e) { w = null; }
-    if (w) { try { w.opener = null; } catch (e) {} }
-    else { window.location.href = href; }
-  }
-
   document.addEventListener("click", function (e) {
     if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     var t = e.target;
     if (!t || !t.closest) return;
     if (t.closest("button, input, textarea, select, label")) return;
     var a = t.closest("a[href]");
+    var fromCard = false;
     if (!a) {
       var card = t.closest(".card");
       if (!card) return;
       a = card.querySelector("a.card-link");
       if (!a) return;
+      fromCard = true;
     }
     var raw = a.getAttribute("href") || "";
     if (!/^https?:\/\//i.test(raw)) return;
-    e.preventDefault();
-    go(a.href);
+    if (inApp) {
+      a.removeAttribute("target");
+      if (fromCard) { window.location.href = a.href; e.preventDefault(); }
+      return;
+    }
+    if (fromCard) {
+      e.preventDefault();
+      a.click();
+    }
   }, false);
 })();
 </script>
