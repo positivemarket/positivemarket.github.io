@@ -1,0 +1,200 @@
+/* ==========================================================================
+   special-deals-extras.css — 찜 드로어 · 목표가 · 경비 계산기 · 최근 본/TOP10
+   기존 :root 변수를 그대로 사용. 모든 클래스는 sdx- 접두사.
+   ========================================================================== */
+
+/* ---------- 공통 ---------- */
+.sdx-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  min-height: 44px; padding: 0 14px;
+  border: 1px solid var(--line-2); border-radius: var(--r);
+  background: var(--card); color: var(--ink);
+  font: inherit; font-size: 13px; font-weight: 600;
+  text-decoration: none; cursor: pointer;
+  transition: border-color .15s ease, background-color .15s ease, color .15s ease;
+}
+.sdx-btn:hover { border-color: var(--ink-3); }
+.sdx-btn-primary { background: var(--olive); border-color: var(--olive); color: #FFFFFF; }
+.sdx-btn-primary:hover { background: var(--olive-dark); border-color: var(--olive-dark); }
+.sdx-btn:disabled { opacity: .45; cursor: default; }
+.sdx-btn:focus-visible, .sdx-icon-btn:focus-visible, .sdx-bell:focus-visible,
+.sdx-rail-link:focus-visible, .sdx-field input:focus-visible, .sdx-field select:focus-visible,
+.sdx-dialog:focus-visible {
+  outline: 2px solid var(--olive); outline-offset: 2px;
+}
+.sdx-icon-btn {
+  flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center;
+  width: 44px; height: 44px; padding: 0; border: 0; border-radius: var(--r);
+  background: transparent; color: var(--ink-2); cursor: pointer;
+}
+.sdx-icon-btn svg { width: 18px; height: 18px; }
+.sdx-sr {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap;
+}
+
+/* ---------- 탭바 오른쪽 "찜 N" ---------- */
+.tabbar .wrap.sdx-tabwrap { display: flex; align-items: center; gap: 12px; }
+.tabbar .wrap.sdx-tabwrap .tabs { flex: 1 1 auto; min-width: 0; }
+.sdx-open-wish { flex: 0 0 auto; min-height: 44px; padding: 0 10px; white-space: nowrap; }
+.sdx-open-wish svg { width: 15px; height: 15px; color: var(--sale); }
+.sdx-badge {
+  min-width: 20px; padding: 0 5px; border-radius: 999px;
+  background: var(--olive-soft); color: var(--olive-dark);
+  font-size: 12px; font-weight: 700; line-height: 20px; text-align: center;
+}
+
+/* ---------- 카드: 종 버튼 · 목표가 배지 ---------- */
+.sdx-bell {
+  position: absolute; right: 8px; top: 56px; z-index: 2;
+  width: 38px; height: 38px; padding: 0;
+  display: inline-flex; align-items: center; justify-content: center;
+  border: 1px solid var(--line); border-radius: 999px;
+  background: rgba(255, 255, 255, .92); color: var(--ink-2); cursor: pointer;
+}
+.sdx-bell::before { content: ""; position: absolute; inset: -4px; border-radius: 999px; }
+.sdx-bell svg { width: 17px; height: 17px; }
+.sdx-bell[data-on="true"] { color: var(--olive); border-color: var(--olive); }
+.sdx-hit {
+  position: absolute; left: 8px; top: 34px;
+  padding: 3px 7px; border-radius: 2px;
+  border: 1px solid var(--olive); background: var(--olive-soft); color: var(--olive-dark);
+  font-size: 11px; font-weight: 700; line-height: 1.4; letter-spacing: 0;
+}
+
+/* ---------- 드로어 · 모달 ---------- */
+html.sdx-lock, html.sdx-lock body { overflow: hidden; }
+.sdx-overlay {
+  position: fixed; inset: 0; z-index: 100;
+  display: flex; background: rgba(31, 29, 26, .42);
+}
+.sdx-overlay-drawer { justify-content: flex-end; }
+.sdx-overlay-modal { align-items: center; justify-content: center; padding: 16px; }
+.sdx-dialog {
+  display: flex; flex-direction: column; min-height: 0;
+  background: var(--bg); border: 1px solid var(--line);
+}
+.sdx-drawer { width: min(420px, 100%); height: 100%; border-width: 0 0 0 1px; }
+.sdx-modal { width: min(400px, 100%); max-height: 100%; border-radius: var(--r); overflow-y: auto; }
+.sdx-dialog-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 8px 8px 8px 18px; border-bottom: 1px solid var(--line);
+}
+.sdx-dialog-head h2 {
+  margin: 0; font-family: var(--serif); font-size: 18px; font-weight: 600; color: var(--ink);
+}
+.sdx-drawer-body { flex: 1; overflow-y: auto; overscroll-behavior: contain; padding: 0 16px; }
+.sdx-drawer-foot {
+  display: flex; flex-direction: column; gap: 8px;
+  padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+  border-top: 1px solid var(--line); background: var(--bg-2);
+}
+.sdx-note { margin: 0; font-size: 12.5px; line-height: 1.6; color: var(--ink-2); word-break: keep-all; }
+
+.sdx-wish-list { list-style: none; margin: 0; padding: 0; }
+.sdx-wish-item {
+  display: flex; gap: 10px; align-items: flex-start;
+  padding: 12px 0; border-bottom: 1px solid var(--line);
+}
+.sdx-wish-item img {
+  flex: 0 0 72px; width: 72px; height: 72px; object-fit: cover;
+  border: 1px solid var(--line); border-radius: var(--r); background: var(--bg-2);
+}
+.sdx-wish-info { flex: 1; min-width: 0; }
+.sdx-wish-name { margin: 0 0 2px; font-size: 13.5px; line-height: 1.45; word-break: keep-all; overflow-wrap: anywhere; }
+.sdx-wish-price { margin: 0 0 6px; font-size: 14px; font-weight: 800; }
+.sdx-wish-price small { margin-left: 6px; font-size: 12px; font-weight: 600; color: var(--olive); }
+.sdx-empty { padding: 48px 8px; text-align: center; color: var(--ink-2); font-size: 13.5px; }
+
+.sdx-modal-body { display: flex; flex-direction: column; gap: 12px; padding: 16px 18px 18px; }
+.sdx-modal-name { margin: 0; font-size: 14px; font-weight: 600; line-height: 1.5; word-break: keep-all; }
+.sdx-modal-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.sdx-modal-actions .sdx-btn { flex: 1 1 100px; }
+.sdx-error { margin: 0; font-size: 12.5px; color: var(--strike); }
+
+.sdx-field { display: flex; flex-direction: column; gap: 4px; min-width: 0; font-size: 12.5px; color: var(--ink-2); }
+.sdx-field input, .sdx-field select {
+  width: 100%; min-width: 0; height: 44px; padding: 0 10px;
+  border: 1px solid var(--line-2); border-radius: var(--r);
+  background: var(--card); color: var(--ink);
+  font: inherit; font-size: 16px; /* 16px 미만이면 iOS가 확대함 */
+}
+
+/* ---------- 본문 블록 ---------- */
+.sdx-extras { margin-top: 28px; }
+.sdx-block { margin-top: 28px; }
+.sdx-block-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.sdx-block-head h2 {
+  margin: 0; font-family: var(--serif); font-size: clamp(18px, 2.2vw, 22px);
+  font-weight: 600; letter-spacing: -.025em; word-break: keep-all;
+}
+
+.sdx-rail {
+  list-style: none; margin: 10px 0 0; padding: 4px 2px 8px;
+  display: flex; gap: 10px; overflow-x: auto; overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+}
+.sdx-rail li { flex: 0 0 124px; min-width: 0; }
+.sdx-rail-link {
+  display: flex; flex-direction: column; gap: 4px; height: 100%;
+  padding: 0 0 8px; overflow: hidden;
+  border: 1px solid var(--line); border-radius: var(--r);
+  background: var(--card); text-decoration: none; color: var(--ink);
+}
+.sdx-rail-link img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; background: var(--bg-2); }
+.sdx-rail-meta { display: flex; align-items: baseline; gap: 6px; padding: 0 8px; font-size: 11.5px; color: var(--ink-3); }
+.sdx-rank { font-family: var(--serif); font-size: 17px; font-weight: 700; color: var(--olive); }
+.sdx-rail-name {
+  margin: 0; padding: 0 8px; font-size: 12.5px; line-height: 1.4; word-break: keep-all;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+
+/* ---------- 계산기 ---------- */
+.sdx-calc { border: 1px solid var(--line); border-radius: var(--r); background: var(--bg-2); padding: 14px; }
+.sdx-calc-body { margin-top: 12px; display: flex; flex-direction: column; gap: 12px; }
+.sdx-formula {
+  margin: 0; padding: 10px 12px; list-style: none;
+  border: 1px solid var(--line); border-radius: var(--r); background: var(--card);
+  font-size: 12.5px; line-height: 1.7; color: var(--ink-2); word-break: keep-all;
+}
+.sdx-picks { display: flex; gap: 6px; overflow-x: auto; padding: 4px 2px; }
+.sdx-picks .sdx-btn { flex: 0 0 auto; font-weight: 500; white-space: nowrap; }
+.sdx-toolbar { display: flex; flex-wrap: wrap; gap: 8px; }
+.sdx-plans { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+@media (min-width: 700px) { .sdx-plans { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1100px) { .sdx-plans { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.sdx-plan {
+  display: flex; flex-direction: column; gap: 8px; min-width: 0; padding: 12px;
+  border: 1px solid var(--line); border-radius: var(--r); background: var(--card);
+}
+.sdx-plan.sdx-active { border-color: var(--olive); }
+.sdx-plan-head { display: flex; align-items: center; gap: 6px; }
+.sdx-plan-head .sdx-btn { flex: 1; justify-content: flex-start; }
+.sdx-plan-head .sdx-btn[aria-pressed="true"] { border-color: var(--olive); background: var(--olive-soft); color: var(--olive-dark); }
+.sdx-row3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.sdx-source { margin: 0; font-size: 12px; line-height: 1.5; color: var(--ink-2); word-break: keep-all; }
+.sdx-source a { display: inline-flex; align-items: center; min-height: 44px; color: var(--olive); font-weight: 600; }
+.sdx-result { margin: 0; padding-top: 8px; border-top: 1px solid var(--line); }
+.sdx-result div { display: flex; justify-content: space-between; gap: 8px; padding: 2px 0; }
+.sdx-result dt { font-size: 12.5px; color: var(--ink-2); }
+.sdx-result dd { margin: 0; font-size: 14px; font-weight: 700; text-align: right; overflow-wrap: anywhere; }
+.sdx-summary {
+  margin: 0; padding: 12px; border: 1px solid var(--olive); border-radius: var(--r);
+  background: var(--olive-soft); font-size: 13.5px; line-height: 1.7; white-space: pre-line; word-break: keep-all;
+}
+
+/* ---------- 좁은 화면 ---------- */
+@media (max-width: 640px) {
+  .sdx-bell { right: 6px; top: 52px; width: 36px; height: 36px; }
+  .sdx-bell::before { inset: -5px; }
+  .sdx-hit { left: 6px; top: 32px; }
+  .sdx-open-wish { gap: 4px; padding: 0 8px; }
+  .sdx-overlay-drawer { align-items: flex-end; }
+  .sdx-drawer {
+    width: 100%; height: auto; max-height: 85vh; max-height: 85dvh;
+    border-width: 1px 0 0; border-radius: var(--r) var(--r) 0 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  [class*="sdx-"] { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+}
